@@ -23,6 +23,25 @@ export type SubscribeForm = {
     honeypotFieldName?: string;
 };
 
+export type ContactFormConfig = {
+    action: string;
+    /** Set to true for Netlify Forms: adds data-netlify and a form-name hidden field. */
+    netlify?: boolean;
+    nameFieldName?: string;
+    emailFieldName?: string;
+    messageFieldName?: string;
+    hiddenFields?: { name: string; value: string }[];
+    honeypotFieldName?: string;
+    submitLabel?: string;
+};
+
+export type ContactForm = {
+    enabled?: boolean;
+    title?: string;
+    text?: string;
+    form?: ContactFormConfig;
+};
+
 export type Subscribe = {
     enabled?: boolean;
     title?: string;
@@ -42,6 +61,7 @@ export type SiteConfig = {
     socialLinks?: Link[];
     hero?: Hero;
     subscribe?: Subscribe;
+    contactForm?: ContactForm;
     postsPerPage?: number;
     projectsPerPage?: number;
 };

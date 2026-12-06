@@ -1,0 +1,53 @@
+---
+import siteConfig from '../data/site-config';
+import Button from './Button.astro';
+
+type Props = { class?: string };
+
+const { class: className } = Astro.props;
+const contact = siteConfig.contactForm;
+if (!contact?.enabled || !contact?.form?.action) {
+    return;
+}
+const form = contact.form;
+const fieldClasses = 'text-main border-main placeholder:text-main/60 w-full rounded-2xl border bg-transparent px-5 py-2 text-sm focus:outline-hidden';
+---
+
+<section class:list={['border-main flex flex-col gap-2 border border-dashed px-8 py-12 sm:px-12 sm:py-16', className]}>
+    {contact.title && <h2 class="font-serif text-2xl leading-tight font-medium sm:text-4xl">{contact.title}</h2>}
+    {contact.text && <p class="text-sm leading-normal">{contact.text}</p>}
+    <form
+        action={form.action}
+        method="post"
+        id="contact-form"
+        name="contact-form"
+        class:list={['flex w-full max-w-xl flex-col gap-3.5', { 'mt-6': contact.title || contact.text }]}
+        data-netlify={form.netlify ? 'true' : undefined}
+        netlify-honeypot={form.netlify && form.honeypotFieldName ? form.honeypotFieldName : undefined}
+    >
+        {form.netlify && <input type="hidden" name="form-name" value="contact-form" />}
+        <label class="flex flex-col gap-1 text-sm">
+            Name
+            <input type="text" name={form.nameFieldName || 'name'} required autocomplete="name" class:list={['h-9', fieldClasses]} />
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+            Email
+            <input type="email" name={form.emailFieldName || 'email'} required autocomplete="email" class:list={['h-9', fieldClasses]} />
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+            Message
+            <textarea name={form.messageFieldName || 'message'} required rows="6" class={fieldClasses}></textarea>
+        </label>
+        {form.hiddenFields?.map((field) => (
+            <input type="hidden" name={field.name} value={field.value} />
+        ))}
+        {form.honeypotFieldName && (
+            <div style="position: absolute; left: -5000px;" aria-hidden="true">
+                <input type="text" name={form.honeypotFieldName} tabindex="-1" autocomplete="off" />
+            </div>
+        )}
+        <Button type="submit" class="h-9 w-full sm:w-auto sm:self-start">
+            {form.submitLabel || 'Send message'}
+        </Button>
+    </form>
+</section>

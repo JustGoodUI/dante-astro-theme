@@ -87,6 +87,19 @@ const siteConfig: SiteConfig = {
             action: '#'
         }
     },
+    contactForm: {
+        // Shown on the /contact page. Works with any service that accepts a plain HTML form POST
+        // (Netlify Forms, Formspree, Formspark, Web3Forms, Getform, Minuteform, your own endpoint, ...).
+        enabled: false,
+        title: 'Send a message',
+        text: 'Fill in the form and I will get back to you.',
+        form: {
+            action: '#'
+            // netlify: true,                 // for Netlify Forms (keep `action` as a thank-you page path)
+            // honeypotFieldName: '_gotcha',  // hidden spam-trap field; use the name your provider expects
+            // hiddenFields: [{ name: 'subject', value: 'Message from the website' }]
+        }
+    },
     postsPerPage: 8,
     projectsPerPage: 8
 };

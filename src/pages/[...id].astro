@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 export async function getStaticPaths() {
     const pages = await getCollection('pages');
@@ -27,5 +28,6 @@ const { Content } = await render(page);
         <div class="prose sm:prose-lg max-w-none">
             <Content />
         </div>
+        {page.id === 'contact' && <ContactForm class="mt-12" />}
     </article>
 </BaseLayout>

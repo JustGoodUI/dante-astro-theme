@@ -16,6 +16,7 @@ Clicking the button above ☝️ will create a new repo for you that looks exact
 - ✅ Pagination support
 - ✅ Post tags support
 - ✅ Subscription form
+- ✅ Contact form (works with any form backend)
 - ✅ View transitions
 - ✅ Tailwind CSS
 - ✅ Mobile-first responsive layout
@@ -45,6 +46,7 @@ You can update this file to customize:
 - Social links — URLs for supported platforms
 - Hero section — title, text, image, and action buttons
 - Newsletter subscription — form settings suitable for Mailchimp, Formspree, ConvertKit, or other form-based providers. The form supports a custom action URL, configurable email and hidden fields, and an optional honeypot field for spam protection.
+- Contact form — an optional form shown on the `/contact` page (`contactForm` in the config, off by default). It posts to any service that accepts a plain HTML form POST: Netlify Forms (`netlify: true`), Formspree, Formspark, Web3Forms, Getform, [Minuteform](https://minuteform.pages.dev/) (open source with a free plan; the author of this addition maintains it), or your own endpoint. Set `form.action`, and optionally `hiddenFields`, the field names and a `honeypotFieldName` spam trap (use the name your provider expects, e.g. `_gotcha` for Formspree and Minuteform, `bot-field` for Netlify).
 - Pagination — posts per page for blog and projects listings
 
 Images can be referenced either as imports from `src/assets/` (for optimized Astro images) or as string paths from the `public/` directory.

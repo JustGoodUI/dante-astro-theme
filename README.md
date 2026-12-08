@@ -61,7 +61,7 @@ draft: true
 ---
 ```
 
-Drafts still render in `astro dev` so you can preview them. They are excluded from the blog archive, tag pages, homepage, RSS feed and sitemap in `astro build`.
+Drafts still render in `astro dev` so you can preview them, marked with a "Draft" label next to the date. They are excluded from the blog archive, tag pages, homepage, RSS feed and sitemap in `astro build`.
 
 ### Images
 
@@ -105,7 +105,7 @@ Any static assets, like images, can be placed in the `public/` directory.
 
 ## Astro.js Commands
 
-Requires Node.js `22.12.0` or newer. All commands are run from the root of the project, from a terminal:
+Requires Node.js `22.23.4` or newer. All commands are run from the root of the project, from a terminal:
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |

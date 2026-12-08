@@ -91,7 +91,7 @@ Any static assets, like images, can be placed in the `public/` directory.
 
 ## Astro.js Commands
 
-Requires Node.js `22.12.0` or newer. All commands are run from the root of the project, from a terminal:
+Requires Node.js `22.23.4` or newer. All commands are run from the root of the project, from a terminal:
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |

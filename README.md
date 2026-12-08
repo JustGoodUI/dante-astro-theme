@@ -61,7 +61,7 @@ draft: true
 ---
 ```
 
-Drafts still render in `astro dev` so you can preview them. They are excluded from the blog archive, tag pages, homepage, RSS feed and sitemap in `astro build`.
+Drafts still render in `astro dev` so you can preview them, marked with a "Draft" label next to the date. They are excluded from the blog archive, tag pages, homepage, RSS feed and sitemap in `astro build`.
 
 ### Images
 

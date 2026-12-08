@@ -1,12 +1,12 @@
 ---
 import { type CollectionEntry, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import PostPreview from '../../components/PostPreview.astro';
 import Subscribe from '../../components/Subscribe.astro';
-import { getPublishedPosts } from '../../utils/data-utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { slugify } from '../../utils/common-utils';
+import { getPublishedPosts } from '../../utils/data-utils';
 
 export async function getStaticPaths() {
     const posts = await getPublishedPosts();
@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 type Props = { post: CollectionEntry<'blog'>; prevPost: CollectionEntry<'blog'>; nextPost: CollectionEntry<'blog'> };
 
 const { post, prevPost, nextPost } = Astro.props;
-const { title, publishDate, updatedDate, excerpt, tags = [], seo } = post.data;
+const { title, publishDate, updatedDate, excerpt, tags = [], seo, draft } = post.data;
 const { Content } = await render(post);
 
 // Use the configured `site` to generate an absolute URL
@@ -36,6 +36,7 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
         <header class="mb-8">
             <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>
             <div class="mt-4 text-sm">
+                {draft && <span class="text-xs mr-3 rounded-full border border-dashed border-main px-2 py-0.5">Draft</span>}
                 <FormattedDate date={publishDate} />
                 {updatedDate && (
                     <>

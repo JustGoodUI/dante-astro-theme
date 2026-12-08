@@ -6,7 +6,7 @@ import FormattedDate from './FormattedDate.astro';
 type Props = { post: CollectionEntry<'blog'>; class?: string; headingLevel?: 'h2' | 'h3' };
 
 const { post, class: className, headingLevel = 'h2' } = Astro.props;
-const { title, publishDate, updatedDate, excerpt } = post.data;
+const { title, publishDate, updatedDate, excerpt, draft } = post.data;
 const TitleTag = headingLevel;
 ---
 
@@ -16,6 +16,7 @@ const TitleTag = headingLevel;
             {title}
         </TitleTag>
         <div class="mt-1 text-sm leading-normal">
+            {draft && <span class="text-xs mr-3 rounded-full border border-dashed border-main px-2 py-0.5">Draft</span>}
             <FormattedDate date={publishDate} />
             {updatedDate && (
                 <>
